@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sudoku Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<div id="start-screen" class="overlay">
+  <div class="start-box">
+    <h2>🧩 Welcome to Sudoku</h2>
+    <p id="best-score">🏅 Best Time: --:--</p>
+
+    <label>Size:</label>
+    <select id="size">
+      <option value="4">4×4 (Beginner)</option>
+      <option value="6">6×6 (Intermediate)</option>
+      <option value="9" selected>9×9 (Standard)</option>
+    </select>
+
+    <label>Difficulty:</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <br><br>
+    <button onclick="startGame()">Start Game</button>
+  </div>
+</div>
+
+<h1>🧩 Sudoku Game</h1>
+
+<div class="controls">
+  <span id="mistakes">Mistakes: 0 / 3</span>
+  <span id="timer">⏱ 00:00</span><br>
+
+  <button id="notes-btn" onclick="toggleNotesMode()">✏️ Notes: OFF</button>
+  <button id="auto-notes-btn" onclick="toggleAutoNotes()">🧠 Auto Notes: OFF</button>
+  <button onclick="giveHint()">💡 Hint</button><br>
+
+  <button class="new-game" onclick="newGame()">🔄 New Game</button>
+  <button class="home-btn" onclick="goHome()">🏠 Home</button>
+</div>
+
+<div id="sudoku-board"></div>
+<div id="number-pad" class="number-pad"></div>
+
+<div id="popup" class="popup hidden">
+  <div class="popup-box">
+    <h2 id="popup-title"></h2>
+    <p id="popup-message"></p>
+    <button onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
